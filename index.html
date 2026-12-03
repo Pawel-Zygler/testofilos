@@ -32,6 +32,14 @@
         --line: #e5e5e5;
         --highlight: #f0f0f0;
         --frozen-header-h: 235px;
+        /* One reading size: 16px on phones, 17px from 861px up */
+        --body-size: 1rem;
+        --small-size: 0.9375rem;
+        --measure: 42rem;
+      }
+
+      @media (min-width: 861px) {
+        :root { --body-size: 1.0625rem; --small-size: 1rem; }
       }
 
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,7 +67,7 @@
 
       .content-grid {
         display: grid;
-        grid-template-columns: minmax(0, 736px) 240px;
+        grid-template-columns: minmax(0, 680px) 240px;
         gap: 4rem;
         align-items: start;
         justify-content: space-between;
@@ -159,14 +167,14 @@
       }
 
       .laws-list li {
-        font-size: 0.9rem;
+        font-size: var(--small-size);
         color: var(--text-secondary);
         line-height: 1.7;
         margin-bottom: 0.9rem;
         padding-left: 2rem;
         position: relative;
         counter-increment: law-counter;
-        text-align: justify;
+        text-align: left;
         hyphens: auto;
         -webkit-hyphens: auto;
       }
@@ -378,11 +386,11 @@
       }
 
       p {
-        font-size: 0.93rem;
+        font-size: var(--body-size);
         line-height: 1.7;
         color: var(--text-secondary);
         margin-bottom: 1rem;
-        text-align: justify;
+        text-align: left;
         hyphens: auto;
         -webkit-hyphens: auto;
       }
@@ -395,10 +403,10 @@
         padding: 0 0 0 1.25rem;
         margin: 1.25rem 0;
         color: var(--text-secondary);
-        font-size: 0.9rem;
+        font-size: var(--small-size);
         line-height: 1.7;
         font-style: italic;
-        text-align: justify;
+        text-align: left;
         hyphens: auto;
         -webkit-hyphens: auto;
       }
@@ -422,11 +430,11 @@
       }
 
       .note p {
-        font-size: 0.875rem;
+        font-size: var(--small-size);
         color: var(--text);
         margin: 0;
         font-style: normal;
-        text-align: justify;
+        text-align: left;
         hyphens: auto;
         -webkit-hyphens: auto;
       }
@@ -439,7 +447,7 @@
       }
 
       ul li {
-        font-size: 0.9rem;
+        font-size: var(--small-size);
         color: var(--text-secondary);
         line-height: 1.7;
         padding-left: 1rem;
@@ -458,6 +466,8 @@
       ul ul li::before { content: '·'; }
 
       strong { color: var(--text); font-weight: 500; }
+
+      sup { line-height: 0; }
 
       sup a {
         font-size: 0.65em;
@@ -487,7 +497,7 @@
       }
 
       .fn-entry {
-        font-size: 0.78rem;
+        font-size: 0.8125rem;
         color: var(--text-dim);
         line-height: 1.7;
         margin-bottom: 0.6rem;
@@ -609,7 +619,7 @@
 
       html[data-theme="experiment-one"] p {
         color: var(--text-secondary);
-        font-size: 0.95rem;
+        font-size: var(--body-size);
         line-height: 1.85;
       }
 
@@ -773,9 +783,6 @@
         .toc-details[open] > summary { margin-bottom: 0.75rem; }
 
         .to-top { right: 1rem; bottom: 1rem; }
-
-        /* Left-aligned text: no word gaps ("rivers") on narrow columns */
-        p, blockquote, .note p, .laws-list li { text-align: left; }
       }
 
       @media (max-width: 600px) {
@@ -783,6 +790,43 @@
         .tab-prefix { display: none; }
         .parts-nav { gap: 1.5rem; margin-bottom: 1.25rem; }
         .content-grid { gap: 1rem; }
+      }
+
+      /* =================== READING & TOUCH REFINEMENT =================== */
+      /* Single column (tablet, phone): keep lines at a readable length */
+      @media (max-width: 860px) {
+        .content-grid > article, .content-grid > .sidebar { max-width: var(--measure); }
+      }
+
+      /* Larger hit areas for small text controls, without moving anything on screen */
+      .lang-btn, .nav-btn, .part-tab, sup a, .fn-entry a { position: relative; }
+      .lang-btn::before, .nav-btn::before, .part-tab::before {
+        content: '';
+        position: absolute;
+        inset: -14px -8px;
+      }
+      sup a::before, .fn-entry a::before {
+        content: '';
+        position: absolute;
+        inset: -12px -10px;
+      }
+
+      /* Visible keyboard focus everywhere, in the site's own ink colour */
+      :focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+        border-radius: 1px;
+      }
+
+      /* Table of contents: the section being read is marked */
+      .toc-list a[aria-current="true"] { color: var(--text); }
+      .toc-list a[aria-current="true"] .toc-num { color: var(--text); }
+
+      @media (max-width: 860px) {
+        .toc-list li { margin-bottom: 0; }
+        .toc-list a { min-height: 44px; align-items: center; }
+        .toc-details > summary { min-height: 44px; }
+        .to-top { width: 2.75rem; height: 2.75rem; }
       }
     </style>
   </head>
@@ -2049,6 +2093,26 @@
       });
       mobileQuery.addEventListener('change', () => { syncToc(); updateFrozenHeaderHeight(); });
       syncToc();
+
+      // Table of contents: mark the section being read (desktop sidebar and mobile list)
+      let tocTicking = false;
+      function updateTocCurrent() {
+        tocTicking = false;
+        const grid = document.querySelector('.content-grid:not(.hidden)');
+        if (!grid) return;
+        const links = [...grid.querySelectorAll('.toc-list a[href^="#"]:not(.toc-contact-link)')];
+        const offset = (mobileQuery.matches ? 0 : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--frozen-header-h')) || 0)) + 48;
+        let current = null;
+        links.forEach(a => {
+          const target = document.getElementById(a.getAttribute('href').slice(1));
+          if (target && target.getBoundingClientRect().top - offset <= 0) current = a;
+        });
+        links.forEach(a => a.toggleAttribute('aria-current', a === current));
+        if (current) current.setAttribute('aria-current', 'true');
+      }
+      window.addEventListener('scroll', () => {
+        if (!tocTicking) { tocTicking = true; requestAnimationFrame(updateTocCurrent); }
+      }, { passive: true });
 
       // Back to top: appears after one screen of scrolling
       const toTopBtn = document.getElementById('to-top-btn');

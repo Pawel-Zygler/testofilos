@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- The table of contents marks the section being read (`aria-current`), in the desktop sidebar and in the mobile list.
+- Visible keyboard focus (`:focus-visible`) on every link and button, in the site's ink colour.
+- `@regression` tests for reading comfort and touch targets (`tests/reading.spec.ts`): line length, body text size, 44 px tap areas on a phone, current TOC section.
 - Back-to-top button (`↑`) that appears after one screen of scrolling, localized in PL / EN / UA.
 - Collapsible table of contents on mobile (`<details>`), closed by default so the article starts on the first screen; always open in the desktop sidebar.
 - Cloudflare Pages hosting at `https://testofilos.pages.dev/` with a preview deployment for every pull request; production and previews are smoke-tested after each deploy.
@@ -31,10 +34,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - System sans-serif and monospace fallback fonts to ensure clean typography rendering across Cyrillic characters.
 
 ### Fixed
+- Footnote superscripts no longer push their line apart from the lines around it.
 - Text contrast: `--text-dim` changed from `#999` (2.7:1) to `#707070` (4.7:1) and note labels use `--text-secondary`, so axe reports no `color-contrast` violations (37 before).
 - Page subtitle is no longer justified.
 
 ### Changed
+- Reading: one body text size (16 px on phones, 17 px from 861 px up, was 14.9 px), lists, quotes, notes and laws follow it at 15–16 px. Text column 680 px on desktop and at most 42rem on tablets, about 75 characters per line instead of 110.
+- Text is left-aligned at every width; justified text left wide word gaps on desktop.
+- Phone touch targets: language switcher, HOME / CONTACT, part tabs and footnote links have a 44 px tap area (invisible, the layout does not move); TOC rows and the back-to-top button are 44 px.
 - EN "Inspection" law: "QA is proactive and preventive" now reads "QA is proactive and preventive as it has broader meaning than testing."
 - Less scrolling: tighter vertical rhythm (paragraph line-height 1.85 → 1.7, smaller gaps between sections, headings, notes and the findings list). The article is about 13% shorter on desktop and the whole page about half as many screens on a phone.
 - On screens up to 860 px the header is no longer sticky (it covered 41% of a 390 px screen and 63% of a 320 px screen); text is left-aligned there to avoid word gaps.
