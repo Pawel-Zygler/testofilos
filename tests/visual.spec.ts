@@ -20,9 +20,10 @@ test.describe('@visual Philosophy of Testing - Visual Regression & Style Preserv
       };
     });
 
-    expect(rootStyles.bg).toBe('#fafafa');
-    expect(rootStyles.text).toBe('#111');
-    expect(rootStyles.line).toBe('#e5e5e5');
+    // Runner theme (dark test report) since 2026-12
+    expect(rootStyles.bg).toBe('#0e1113');
+    expect(rootStyles.text).toBe('#e4e6e8');
+    expect(rootStyles.line).toBe('#262c31');
   });
 
   test('should prevent any horizontal scrolling / layout overflow', async ({ page }) => {

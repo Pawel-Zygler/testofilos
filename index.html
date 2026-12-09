@@ -784,9 +784,157 @@
         .parts-nav { gap: 1.5rem; margin-bottom: 1.25rem; }
         .content-grid { gap: 1rem; }
       }
+      /* =================== RUNNER THEME (2026-12): landing true ≠ false → test runner =================== */
+      html:not([data-theme]) {
+        --bg: #0e1113;
+        --text: #e4e6e8;
+        --text-secondary: #cfd3d7;
+        --text-dim: #9aa2aa;
+        --accent: #4ade80;
+        --line: #262c31;
+        --highlight: #14181b;
+        --pass: #4ade80;
+        --mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      }
+      html:not([data-theme]) ::selection { background: rgba(74, 222, 128, 0.25); color: #fff; }
+      html:not([data-theme]) a:focus-visible,
+      html:not([data-theme]) button:focus-visible { outline: 2px solid var(--pass); outline-offset: 3px; }
+      html:not([data-theme]) body { line-height: 1.6; }
+
+      /* --- Landing (decorative copy of the header; the real h1 stays in .site-header) --- */
+      .intro { display: none; }
+      html:not([data-theme]) .intro { display: block; position: relative; height: 190svh; }
+      .ih { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #fafafa; color: #111; isolation: isolate;
+        --x1: 73.8%; --x2: 49.8%; --p: 0; --nx: 64.6%; --ny: 38.2%; }
+      .ih-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 44px clamp(20px, 4vw, 48px) 0; }
+      .ih-brand { display: flex; align-items: center; gap: 12px; font: 500 15px/1 'DM Sans', sans-serif; color: #111; }
+      .ih-brand img { width: 40px; height: 40px; display: block; }
+      .ih-nav { display: flex; align-items: center; gap: 22px; font: 500 13px/1 var(--mono); }
+      .ih-lang { display: flex; border: 1px solid #fafafa55; border-radius: 999px; overflow: hidden; }
+      .ih-nav button { background: none; border: 0; font: inherit; color: #fafafa; cursor: pointer; padding: 8px 11px; transition: color .2s, background .2s; }
+      .ih-lang button.active { background: #fafafa; color: #111; }
+      .ih-nav > button { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; text-transform: none; }
+      .ih-dark { position: absolute; inset: 0; z-index: 0; background: var(--bg); clip-path: polygon(var(--x1) 0, 100% 0, 100% 100%, var(--x2) 100%); }
+      .ih-word { position: absolute; z-index: 1; font: 700 clamp(90px, 20vw, 300px)/.8 'DM Sans', sans-serif; letter-spacing: -.06em; user-select: none; opacity: calc(1 - var(--p) * 1.4); }
+      .ih-true { left: clamp(16px, 3vw, 40px); top: 18%; color: #e9e9e9; transform: translateX(calc(var(--p) * -30vw)); }
+      .ih-false { right: clamp(16px, 3vw, 40px); bottom: 9%; color: #1c2124; }
+      .ih-neq { position: absolute; left: var(--nx); top: var(--ny); z-index: 2; width: clamp(120px, min(17vw, 30vh), 300px); height: auto; pointer-events: none;
+        transform: translate(-50%, -50%) rotate(calc(var(--p) * 90deg)) scale(calc(1 - var(--p) * .5)); opacity: calc(1 - var(--p) * 1.6); }
+      .ih-text { position: absolute; left: 0; right: 0; bottom: clamp(40px, 9vh, 96px); z-index: 3; padding: 0 clamp(20px, 4vw, 48px); color: #fafafa; mix-blend-mode: difference; }
+      .ih-title { font: 700 clamp(52px, 9.6vw, 156px)/.88 'DM Sans', sans-serif; letter-spacing: -.055em; max-width: 12ch; }
+      .ih-lead { margin-top: 22px; font-size: clamp(18px, 2vw, 24px); line-height: 1.4; max-width: 30ch; }
+      html .ih p.ih-title, html .ih p.ih-lead { color: #fafafa; text-align: left; hyphens: none; margin-bottom: 0; }
+      html .ih p.ih-title { font: 700 clamp(52px, 9.6vw, 156px)/.88 'DM Sans', sans-serif; letter-spacing: -.055em; }
+      html .ih p.ih-lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.4; }
+      .ih-cue { position: absolute; right: clamp(20px, 4vw, 48px); bottom: clamp(40px, 9vh, 96px); z-index: 3; font: 500 12px/1 var(--mono); color: #9aa2aa; opacity: calc(1 - var(--p) * 3); }
+      @media (max-width: 600px) {
+        .ih { --nx: 50%; --ny: 38.2%; }
+        .ih-dark { clip-path: polygon(0 var(--y1, 48.2%), 100% var(--y2, 28.2%), 100% 100%, 0 100%); }
+        .ih-bar { padding: 18px 18px 0; }
+        .ih-brand span, .ih-cue { display: none; }
+        .ih-nav { gap: 14px; }
+        .ih-nav button { color: #111; padding: 12px; }
+        .ih-nav > button { padding: 12px 0; }
+        .ih-lang { border-color: #11111140; }
+        .ih-lang button.active { background: #111; color: #fafafa; }
+        .ih.dk .ih-nav button { color: #fafafa; }
+        .ih.dk .ih-lang { border-color: #fafafa55; }
+        .ih.dk .ih-lang button.active { background: #fafafa; color: #111; }
+        .ih-word { font-size: 30vw; }
+        .ih-true { top: 15%; left: 14px; }
+        .ih-false { top: 47%; bottom: auto; right: 14px; color: #20262a; }
+        .ih-neq { width: 26vw; }
+        .ih-title { font-size: clamp(44px, 13.4vw, 64px); }
+        .ih-lead { font-size: 17px; margin-top: 16px; }
+        html .ih p.ih-title { font-size: clamp(44px, 13.4vw, 64px); }
+        html .ih p.ih-lead { font-size: 17px; }
+        .ih-text { bottom: 32px; padding: 0 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html:not([data-theme]) .intro { height: auto; }
+        .ih { position: relative; }
+      }
+
+      /* --- Runner: header --- */
+      html:not([data-theme]) .frozen-header-wrapper { background: rgba(14, 17, 19, .96); }
+      html:not([data-theme]) .site-logo { border-radius: 19px; box-shadow: 0 0 0 1px #3a4148; }
+      html:not([data-theme]) .lang-btn, html:not([data-theme]) .nav-btn { font-family: var(--mono); color: var(--text-dim); }
+      html:not([data-theme]) .lang-btn.active, html:not([data-theme]) .nav-btn.active { color: var(--text); }
+      html:not([data-theme]) .lang-btn.active { box-shadow: 0 2px 0 var(--pass); }
+      html:not([data-theme]) .site-title { font-weight: 500; letter-spacing: -.035em; }
+      html:not([data-theme]) .site-subtitle { color: var(--text-secondary); font-weight: 300; }
+      html:not([data-theme]) .part-tab { font-family: var(--mono); color: var(--text-dim); }
+      html:not([data-theme]) .part-tab.active { color: var(--text); }
+      html:not([data-theme]) .part-tab.active::after { background: var(--pass); }
+
+      /* --- Runner: table of contents as a list of passing suites --- */
+      html:not([data-theme]) .toc-label { font-family: var(--mono); }
+      html:not([data-theme]) .toc-list li { font-family: var(--mono); font-size: .8rem; margin-bottom: .2rem; }
+      html:not([data-theme]) .toc-list a { color: var(--text-dim); padding: .2rem 0; }
+      html:not([data-theme]) .toc-list a::before { content: "✓"; color: var(--pass); flex-shrink: 0; }
+      html:not([data-theme]) .toc-list a:hover { color: var(--text); }
+
+      /* --- Runner: sections as describe/it blocks --- */
+      html:not([data-theme]) h2 { font: 400 .8rem/1.4 var(--mono); letter-spacing: 0; text-transform: none; color: var(--text-dim); border-bottom: 0; padding-bottom: 0; margin-bottom: .35rem; }
+      html:not([data-theme]) h2::before { content: "describe('"; color: #c4a8ff; }
+      html:not([data-theme]) h2::after { content: "')"; color: #c4a8ff; }
+      html:not([data-theme]) h3 { font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; margin-bottom: .9rem; }
+      html:not([data-theme]) article section > p,
+      html:not([data-theme]) article section > ul:not(.laws-list),
+      html:not([data-theme]) article section > ol { border-left: 1px solid var(--line); padding-left: 1.25rem; margin-left: .25rem; }
+      html:not([data-theme]) p { font-size: 1rem; line-height: 1.6; color: var(--text-secondary); text-align: left; margin-bottom: .7rem; }
+      html:not([data-theme]) blockquote { font-style: italic; font-weight: 300; color: var(--text); background: var(--highlight); border: 1px solid var(--line); border-radius: 4px; padding: .8rem 1rem; text-align: left; }
+      html:not([data-theme]) .note { background: var(--highlight); border: 1px dashed var(--line); border-radius: 4px; }
+      html:not([data-theme]) .note-label { color: var(--pass); }
+      html:not([data-theme]) .note p { color: var(--text); }
+      html:not([data-theme]) ul li { color: var(--text-secondary); font-size: 1rem; line-height: 1.6; }
+      html:not([data-theme]) sup a { color: var(--text-dim); }
+      html:not([data-theme]) sup a:hover, html:not([data-theme]) .fn-entry a:hover { color: var(--pass); }
+
+      /* --- Runner: findings as passing assertions --- */
+      html:not([data-theme]) .laws-list { border: 1px solid var(--line); border-radius: 6px; background: var(--highlight); overflow: hidden; }
+      html:not([data-theme]) .laws-list li { padding: .8rem 1rem .8rem 4.75rem; margin: 0; border-bottom: 1px solid #1d2226; text-align: left; font-size: 1rem; line-height: 1.55; }
+      html:not([data-theme]) .laws-list li:last-child { border-bottom: 0; }
+      html:not([data-theme]) .laws-list li::before { content: "PASS"; left: 1rem; top: 1.05rem; font: 600 .66rem/1 var(--mono); letter-spacing: .06em; color: #06140b; background: var(--pass); padding: .3rem .45rem; border-radius: 3px; }
+      html:not([data-theme]) .laws-list strong { display: block; font-size: 1.05rem; }
+
+      html:not([data-theme]) .footnotes h3 { font: 400 .8rem var(--mono); text-transform: none; letter-spacing: 0; }
+      html:not([data-theme]) .site-footer p { font-family: var(--mono); }
+      html:not([data-theme]) .site-footer p::before { content: "✓ "; color: var(--pass); }
+      html:not([data-theme]) .contact-block a { color: var(--text); }
+      html:not([data-theme]) .contact-block a:hover { border-color: var(--pass); }
+      html:not([data-theme]) .to-top { background: var(--highlight); }
+      @media (max-width: 600px) {
+        html:not([data-theme]) .laws-list li { padding: 2.4rem .9rem .8rem; }
+        html:not([data-theme]) .laws-list li::before { left: .9rem; top: .85rem; }
+        html:not([data-theme]) article section > p,
+        html:not([data-theme]) article section > ul:not(.laws-list) { padding-left: .9rem; margin-left: 0; }
+      }
     </style>
   </head>
   <body>
+    <!-- ===== LANDING: true ≠ false (decorative; the real header with the h1 follows) ===== -->
+    <div class="intro" id="intro" data-testid="intro">
+      <div class="ih" id="ih" aria-hidden="true">
+        <div class="ih-bar">
+          <span class="ih-brand"><img src="logo.svg" width="40" height="40" alt="" /><span>Filozofia Testowania</span></span>
+          <span class="ih-nav">
+            <span class="ih-lang"><button type="button" tabindex="-1" data-proxy="pl-btn">PL</button><button type="button" tabindex="-1" data-proxy="en-btn">EN</button><button type="button" tabindex="-1" data-proxy="ua-btn">UA</button></span>
+            <button type="button" tabindex="-1" data-proxy="contact-nav-btn" id="ih-contact">Kontakt</button>
+          </span>
+        </div>
+        <div class="ih-dark"></div>
+        <span class="ih-word ih-true">true</span>
+        <span class="ih-word ih-false">false</span>
+        <svg class="ih-neq" viewBox="0 0 120 140"><path d="M8 54H112M8 86H112M40 132L80 8" stroke="#ff5a36" stroke-width="9" fill="none"/></svg>
+        <div class="ih-text">
+          <p class="ih-title" id="ih-title">Filozofia Testowania</p>
+          <p class="ih-lead" id="ih-lead">Próba naukowego podejścia do umiejętności testowania oprogramowania.</p>
+        </div>
+        <span class="ih-cue">przewiń ↓ uruchom testy</span>
+      </div>
+    </div>
+
     <div class="page">
 
       <!-- ===== FROZEN HEADER ZONE (STICKY TO TOP) ===== -->
@@ -2140,6 +2288,102 @@
 
       initExperiment();
     </script>
+    <script>
+{
+  // Landing → runner transition and mirroring of the real header
+  const intro=document.getElementById('intro'),ih=document.getElementById('ih');
+  if(intro&&ih&&getComputedStyle(intro).display!=='none'){
+    const rm=matchMedia('(prefers-reduced-motion: reduce)');let raf=0;
+    const upd=()=>{raf=0;if(rm.matches)return;
+      const r=intro.getBoundingClientRect(),run=Math.max(1,intro.offsetHeight-innerHeight);
+      const p=Math.min(1,Math.max(0,-r.top/(run*.85)));const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      ih.style.setProperty('--p',e.toFixed(3));
+      ih.style.setProperty('--x1',(73.8-85.8*e)+'%');ih.style.setProperty('--x2',(49.8-61.8*e)+'%');
+      ih.style.setProperty('--y1',(48.2-60.2*e)+'%');ih.style.setProperty('--y2',(28.2-40.2*e)+'%');
+      ih.classList.toggle('dk',e>(innerWidth<601?.66:.45));};
+    addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+    addEventListener('resize',upd);upd();
+    const t=document.getElementById('main-title'),s=document.getElementById('main-subtitle'),c=document.getElementById('contact-nav-btn');
+    const it=document.getElementById('ih-title'),il=document.getElementById('ih-lead'),ic=document.getElementById('ih-contact');
+    const mirror=()=>{it.textContent=t.textContent;il.textContent=s.textContent;
+      ic.textContent=c.textContent.charAt(0)+c.textContent.slice(1).toLowerCase();
+      for(const b of ih.querySelectorAll('.ih-lang button'))b.classList.toggle('active',document.getElementById(b.dataset.proxy).classList.contains('active'));};
+    mirror();new MutationObserver(mirror).observe(document.querySelector('.site-header'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
+    for(const b of ih.querySelectorAll('[data-proxy]'))b.addEventListener('click',()=>{document.getElementById(b.dataset.proxy).click();if(b.dataset.proxy==='contact-nav-btn')document.querySelector('.frozen-header-wrapper').scrollIntoView()});
+  }
+}
+// Touch-only 0/1 effect (no effect for mouse/hover); skipped with reduced motion
+if(document.documentElement.getAttribute('data-theme')===null){
+const MODE='C';
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){
+const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
+document.body.appendChild(cv);const ctx=cv.getContext('2d');
+const FULL=location.hash==='#pelny';
+const G=[0,255,102];
+let words=[];let W=0,H=0,dpr=1,cs=14,cols=0,rows=0,heat,dig,flip,parts=[],rings=[],drops=[];
+const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ cs=W<600?14:16;cols=Math.ceil(W/cs);rows=Math.ceil(H/cs);heat=new Float32Array(cols*rows);dig=new Uint8Array(cols*rows).map(()=>Math.random()<.5?48:49);flip=new Float32Array(cols*rows);};
+fit();addEventListener('resize',fit);
+// strength: touch = full, mouse = gentle (unless #pelny)
+let touch=false;const k=()=>touch||FULL?1:.45;
+const addHeat=(x,y,r,a)=>{const c0=Math.max(0,((x-r)/cs)|0),c1=Math.min(cols-1,((x+r)/cs)|0),r0=Math.max(0,((y-r)/cs)|0),r1=Math.min(rows-1,((y+r)/cs)|0);
+ for(let j=r0;j<=r1;j++)for(let i=c0;i<=c1;i++){const dx=i*cs+cs/2-x,dy=j*cs+cs/2-y,d=Math.sqrt(dx*dx+dy*dy)/r;if(d<1){const n=j*cols+i;heat[n]=Math.min(1,heat[n]+a*(1-d*d));}}};
+let px=-1,py=-1,down=false,lastT=0,vx=0,vy=0;
+const move=(x,y)=>{if(px>=0){vx=x-px;vy=y-py}px=x;py=y;lastT=performance.now();
+ if(MODE==='B'){const n=Math.min(6,1+Math.hypot(vx,vy)/6)*k();for(let i=0;i<n;i++)parts.push({x:x+(Math.random()-.5)*36,y:y+(Math.random()-.5)*36,vy:.4+Math.random()*1.6,vx:(Math.random()-.5)*.6,l:1,d:.008+Math.random()*.012,c:Math.random()<.5?'0':'1',s:(touch?14:12)+Math.random()*8});}};
+let lastTouch=-1e9;const tap=(x,y)=>{rings.push({x,y,r:0,a:1})};
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!FULL)return;touch=true;down=true;lastTouch=performance.now();move(e.clientX,e.clientY);if(e.pointerType==='mouse')tap(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointermove',e=>{if(!down||e.pointerType!=='mouse')return;lastTouch=performance.now();move(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointerup',()=>{down=false},{passive:true});addEventListener('pointercancel',()=>{down=false},{passive:true});
+// on touch the browser scrolls -> pointercancel; keep tracking with touch events
+addEventListener('touchstart',e=>{touch=true;down=true;lastTouch=performance.now();const t=e.touches[0];move(t.clientX,t.clientY);tap(t.clientX,t.clientY)},{passive:true});
+addEventListener('touchmove',e=>{lastTouch=performance.now();const t=e.touches[0];move(t.clientX,t.clientY)},{passive:true});
+addEventListener('touchend',()=>{down=false},{passive:true});
+let sy=scrollY,sv=0;addEventListener('scroll',()=>{const d=Math.abs(scrollY-sy);sy=scrollY;if(performance.now()-lastTouch<1200||FULL)sv+=d},{passive:true});
+const font=s=>s+'px ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+const frame=t=>{requestAnimationFrame(frame);
+ const live=t-lastT<120;
+ ctx.clearRect(0,0,W,H);
+ if(MODE==='A'){ // reveal lens: pixels flip into a 0/1 layer under the finger
+  if(live&&px>=0)addHeat(px,py,(touch||FULL?92:64),touch||FULL?.22:.1);
+ }
+ if(MODE==='C'){ // ripple on tap + rain driven by scroll speed
+  for(const g of rings){g.r+=W<600?9:11;g.a*=.965;const r=g.r;for(let a=0;a<6.283;a+=cs/Math.max(r,1)){addHeat(g.x+Math.cos(a)*r,g.y+Math.sin(a)*r,cs*1.4,.22*g.a)}}
+  rings=rings.filter(g=>g.a>.05&&g.r<Math.hypot(W,H));
+  const sp=Math.min(60,sv);sv*=.0;const n=sp/10;
+  for(let i=0;i<n;i++)if(drops.length<(W<600?45:90))drops.push({c:(Math.random()*cols)|0,y:-Math.random()*H*.3,v:6+Math.random()*10+sp*.25,l:1});
+  for(const d of drops){d.y+=d.v;d.v*=.985;d.l-=.006;addHeat(d.c*cs+cs/2,d.y,cs*.9,.3*d.l)}
+  drops=drops.filter(d=>d.l>0&&d.y<H+40);
+  if(live&&px>=0&&down)addHeat(px,py,56,.08);
+ }
+ if(MODE!=='B'){
+  ctx.font=font(cs-2);ctx.textAlign='center';ctx.textBaseline='middle';
+  const dec=MODE==='A'?.955:.93;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const n=j*cols+i;let h=heat[n];if(h<.01){heat[n]=0;continue}
+   heat[n]=h*dec;flip[n]+=h*.12;if(flip[n]>1){flip[n]=0;dig[n]=dig[n]===48?49:48}
+   const e=h*h*(3-2*h); // smoothstep fade
+   const x=i*cs,y=j*cs;
+   const g=Math.min(1,e*1.2)*.42;ctx.fillStyle='rgba(0,214,96,'+g.toFixed(3)+')';
+   if(h>.5&&Math.random()<.0009&&words.length<6)words.push({x:x,y:y+cs/2,l:1,t:Math.random()<.5});
+   ctx.fillText(String.fromCharCode(dig[n]),x+cs/2,y+cs/2+1);}
+ ctx.textAlign='left';ctx.font=font(cs);
+ for(const w of words){w.l-=.008;if(Math.random()<.02)w.t=!w.t;const a=Math.sin(Math.max(0,w.l)*Math.PI)*.5;
+  ctx.fillStyle='rgba(0,214,96,'+a.toFixed(3)+')';ctx.fillText(w.t?'true':'false',w.x,w.y)}
+ words=words.filter(w=>w.l>0);
+ } else { // B: falling trail of glowing digits
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=p.d;if(Math.random()<.04)p.c=p.c==='0'?'1':'0';
+   const a=Math.max(0,p.l);const fi=Math.min(1,(1-p.l)*8);const al=a*fi*(touch||FULL?1:.6);
+   ctx.font=font(p.s);ctx.fillStyle='rgba(0,255,102,'+(al*.25).toFixed(3)+')';ctx.fillText(p.c,p.x-1,p.y-1);ctx.fillText(p.c,p.x+1,p.y+1);
+   ctx.fillStyle='rgba('+(p.l>.85?200:0)+',255,'+(p.l>.85?210:102)+','+al.toFixed(3)+')';ctx.fillText(p.c,p.x,p.y);}
+  parts=parts.filter(p=>p.l>0&&p.y<H+30);if(parts.length>500)parts.splice(0,parts.length-500);
+ }
+};
+requestAnimationFrame(frame);
+}}
+    </script>
+
 
   </body>
 </html>
