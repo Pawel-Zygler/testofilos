@@ -802,9 +802,12 @@
       html:not([data-theme]) body { line-height: 1.6; }
 
       /* --- Landing (decorative copy of the header; the real h1 stays in .site-header) --- */
-      .intro { display: none; }
-      html:not([data-theme]) .intro { display: block; position: relative; height: 190svh; }
-      .ih { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #fafafa; color: #111; isolation: isolate;
+      /* Other themes (#experiment-one): only the title and subtitle, as a plain header */
+      html[data-theme] .intro { max-width: 1060px; margin: 0 auto; padding: 1.25rem 1.5rem 0; }
+      html[data-theme] .brand { display: none; }
+      html[data-theme] .ih-bar, html[data-theme] .ih-dark, html[data-theme] .ih-word, html[data-theme] .ih-neq, html[data-theme] .ih-cue { display: none; }
+      html:not([data-theme]) .intro { display: block; position: relative; height: calc(var(--ih-h, 100svh) * 1.6); }
+      html:not([data-theme]) .ih { position: sticky; top: 0; height: var(--ih-h, 100svh); overflow: hidden; background: #fafafa; color: #111; isolation: isolate;
         --x1: 73.8%; --x2: 49.8%; --p: 0; --nx: 64.6%; --ny: 38.2%; }
       .ih-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 44px clamp(20px, 4vw, 48px) 0; }
       .ih-brand { display: flex; align-items: center; gap: 12px; font: 500 15px/1 'DM Sans', sans-serif; color: #111; }
@@ -820,13 +823,11 @@
       .ih-false { right: clamp(16px, 3vw, 40px); bottom: 9%; color: #1c2124; }
       .ih-neq { position: absolute; left: var(--nx); top: var(--ny); z-index: 2; width: clamp(64px, min(17vw, 30vh), 300px); height: auto; pointer-events: none;
         transform: translate(-50%, -50%) rotate(calc(var(--p) * 90deg)) scale(calc(1 - var(--p) * .5)); opacity: calc(1 - var(--p) * 1.6); }
-      .ih-text { position: absolute; left: 0; right: 0; bottom: clamp(40px, 9vh, 96px); z-index: 3; padding: 0 clamp(20px, 4vw, 48px); color: #fafafa; mix-blend-mode: difference; }
-      .ih-title { font: 700 clamp(52px, 9.6vw, 156px)/.88 'DM Sans', sans-serif; letter-spacing: -.055em; max-width: 12ch; }
-      .ih-lead { margin-top: 22px; font-size: clamp(18px, 2vw, 24px); line-height: 1.4; max-width: 30ch; }
-      html .ih p.ih-title, html .ih p.ih-lead { color: #fafafa; text-align: left; hyphens: none; margin-bottom: 0; }
+      html:not([data-theme]) .ih-text { position: absolute; left: 0; right: 0; bottom: clamp(40px, 9vh, 96px); z-index: 3; padding: 0 clamp(20px, 4vw, 48px); color: #fafafa; mix-blend-mode: difference; }
+      html:not([data-theme]) body .ih .site-title, html:not([data-theme]) body .ih .site-subtitle { color: #fafafa; text-align: left; hyphens: none; margin: 0; white-space: normal; }
       /* Title in two lines inside the light half, sized by width and height so nothing overlaps (tests/landing.spec.ts) */
-      html .ih p.ih-title { font: 700 clamp(40px, min(9.6vw, 15vh), 156px)/.88 'DM Sans', sans-serif; letter-spacing: -.055em; max-width: 10.5ch; }
-      html .ih p.ih-lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.4; }
+      html:not([data-theme]) body .ih .site-title { font: 700 clamp(40px, min(9.6vw, 15vh), 156px)/.88 'DM Sans', sans-serif; letter-spacing: -.055em; max-width: 10.5ch; cursor: default; }
+      html:not([data-theme]) body .ih .site-subtitle { margin-top: 22px; font-size: clamp(18px, 2vw, 24px); line-height: 1.4; font-weight: 400; max-width: 30ch; }
       .ih-cue { position: absolute; right: clamp(20px, 4vw, 48px); bottom: clamp(40px, 9vh, 96px); z-index: 3; font: 500 12px/1 var(--mono); color: #9aa2aa; opacity: calc(1 - var(--p) * 3); }
       @media (min-width: 601px) and (max-height: 520px) {
         /* Phone held sideways: a slimmer bar and smaller text */
@@ -835,7 +836,7 @@
         .ih-nav button { padding: 6px 10px; }
         .ih-text { bottom: 24px; }
         .ih-cue { display: none; }
-        html .ih p.ih-lead { font-size: 16px; margin-top: 12px; }
+        html:not([data-theme]) body .ih .site-subtitle { font-size: 16px; margin-top: 12px; }
       }
       @media (max-width: 600px) {
         .ih { --nx: 50%; --ny: 38.2%; }
@@ -854,20 +855,23 @@
         .ih-true { top: 15%; left: 14px; }
         .ih-false { top: 47%; bottom: auto; right: 14px; color: #20262a; }
         .ih-neq { width: 26vw; }
-        .ih-title { font-size: clamp(44px, 13.4vw, 64px); }
-        .ih-lead { font-size: 17px; margin-top: 16px; }
-        html .ih p.ih-title { font-size: clamp(44px, 13.4vw, 64px); }
-        html .ih p.ih-lead { font-size: 17px; }
+        html:not([data-theme]) body .ih .site-title { font-size: clamp(44px, 13.4vw, 64px); }
+        html:not([data-theme]) body .ih .site-subtitle { font-size: 17px; margin-top: 16px; }
         .ih-text { bottom: 32px; padding: 0 18px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html:not([data-theme]) .intro { height: auto; }
-        .ih { position: relative; }
+        html:not([data-theme]) .ih { position: relative; }
       }
 
-      /* --- Runner: header --- */
+      /* --- Runner: header (sticky bar without a second title) --- */
+      .runner-cmd { display: none; }
+      html:not([data-theme]) .runner-cmd { display: block; align-self: center; font: 13px/1.5 var(--mono); color: var(--text-dim); margin: 0; overflow-wrap: anywhere; }
+      html:not([data-theme]) .runner-cmd span { color: var(--pass); }
+      html:not([data-theme]) .tab-prefix { display: none; }
       html:not([data-theme]) .frozen-header-wrapper { background: rgba(14, 17, 19, .96); }
-      html:not([data-theme]) .site-logo { border-radius: 19px; box-shadow: 0 0 0 1px #3a4148; }
+      html:not([data-theme]) .site-logo { width: 40px; height: 40px; grid-row: auto; margin-top: 0; border-radius: 9px; box-shadow: 0 0 0 1px #3a4148; }
+      html:not([data-theme]) .brand { align-items: center; column-gap: 1rem; }
       html:not([data-theme]) .lang-btn, html:not([data-theme]) .nav-btn { font-family: var(--mono); color: var(--text-dim); }
       html:not([data-theme]) .lang-btn.active, html:not([data-theme]) .nav-btn.active { color: var(--text); }
       html:not([data-theme]) .lang-btn.active { box-shadow: 0 2px 0 var(--pass); }
@@ -923,25 +927,25 @@
     </style>
   </head>
   <body>
-    <!-- ===== LANDING: true ≠ false (decorative; the real header with the h1 follows) ===== -->
+    <!-- ===== LANDING: true ≠ false, holds the page title (h1) and subtitle; the sticky runner bar follows ===== -->
     <div class="intro" id="intro" data-testid="intro">
-      <div class="ih" id="ih" aria-hidden="true">
-        <div class="ih-bar">
-          <span class="ih-brand"><img src="logo.svg" width="40" height="40" alt="" /><span>Filozofia Testowania</span></span>
+      <div class="ih" id="ih">
+        <div class="ih-bar" aria-hidden="true">
+          <span class="ih-brand"><img src="logo.svg" width="40" height="40" alt="" /></span>
           <span class="ih-nav">
             <span class="ih-lang"><button type="button" tabindex="-1" data-proxy="pl-btn">PL</button><button type="button" tabindex="-1" data-proxy="en-btn">EN</button><button type="button" tabindex="-1" data-proxy="ua-btn">UA</button></span>
             <button type="button" tabindex="-1" data-proxy="contact-nav-btn" id="ih-contact">Kontakt</button>
           </span>
         </div>
-        <div class="ih-dark"></div>
-        <span class="ih-word ih-true">true</span>
-        <span class="ih-word ih-false">false</span>
-        <svg class="ih-neq" viewBox="0 0 120 140"><path d="M8 54H112M8 86H112M40 132L80 8" stroke="#ff5a36" stroke-width="9" fill="none"/></svg>
+        <div class="ih-dark" aria-hidden="true"></div>
+        <span class="ih-word ih-true" aria-hidden="true">true</span>
+        <span class="ih-word ih-false" aria-hidden="true">false</span>
+        <svg class="ih-neq" aria-hidden="true" viewBox="0 0 120 140"><path d="M8 54H112M8 86H112M40 132L80 8" stroke="#ff5a36" stroke-width="9" fill="none"/></svg>
         <div class="ih-text">
-          <p class="ih-title" id="ih-title">Filozofia Testowania</p>
-          <p class="ih-lead" id="ih-lead">Próba naukowego podejścia do umiejętności testowania oprogramowania.</p>
+          <h1 class="site-title" id="main-title" data-testid="main-title">Filozofia Testowania</h1>
+          <p class="site-subtitle" id="main-subtitle" data-testid="main-subtitle">Próba naukowego podejścia do umiejętności testowania oprogramowania.</p>
         </div>
-        <span class="ih-cue">przewiń ↓ uruchom testy</span>
+        <span class="ih-cue" aria-hidden="true">przewiń ↓ uruchom testy</span>
       </div>
     </div>
 
@@ -966,8 +970,7 @@
           </div>
           <div class="brand">
             <img class="site-logo" src="logo.svg" width="84" height="84" alt="" data-testid="site-logo" />
-            <h1 class="site-title" id="main-title" data-testid="main-title">Filozofia Testowania</h1>
-            <p class="site-subtitle" id="main-subtitle" data-testid="main-subtitle">Próba naukowego podejścia do umiejętności testowania oprogramowania.</p>
+            <p class="runner-cmd" aria-hidden="true"><span>$</span> npx filozofia-testowania --reporter=spec</p>
           </div>
         </header>
 
@@ -2300,59 +2303,67 @@
     </script>
     <script>
 {
-  // Landing → runner transition and mirroring of the real header
+  // Landing → runner transition. The landing's height is fixed in px when the page loads and
+  // only changes with the width (rotation), so the browser bar showing and hiding on a phone
+  // does not make it jump. The progress eases towards the scroll position, both ways.
   const intro=document.getElementById('intro'),ih=document.getElementById('ih');
-  if(intro&&ih&&getComputedStyle(intro).display!=='none'){
-    const rm=matchMedia('(prefers-reduced-motion: reduce)');let raf=0;
-    const upd=()=>{raf=0;if(rm.matches)return;
-      const r=intro.getBoundingClientRect(),run=Math.max(1,intro.offsetHeight-innerHeight);
-      const p=Math.min(1,Math.max(0,-r.top/(run*.85)));const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-      ih.style.setProperty('--p',e.toFixed(3));
+  if(intro&&ih&&document.documentElement.getAttribute('data-theme')===null){
+    const rm=matchMedia('(prefers-reduced-motion: reduce)');
+    let w0=0,h0=0,target=0,cur=0,loop=0;
+    const size=()=>{if(innerWidth===w0&&h0)return;w0=innerWidth;h0=innerHeight;document.documentElement.style.setProperty('--ih-h',h0+'px');};
+    const paint=e=>{ih.style.setProperty('--p',e.toFixed(4));
       ih.style.setProperty('--x1',(73.8-85.8*e)+'%');ih.style.setProperty('--x2',(49.8-61.8*e)+'%');
       ih.style.setProperty('--y1',(48.2-60.2*e)+'%');ih.style.setProperty('--y2',(28.2-40.2*e)+'%');
       ih.classList.toggle('dk',e>(innerWidth<601?.66:.45));};
-    addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
-    addEventListener('resize',upd);upd();
-    const t=document.getElementById('main-title'),s=document.getElementById('main-subtitle'),c=document.getElementById('contact-nav-btn');
-    const it=document.getElementById('ih-title'),il=document.getElementById('ih-lead'),ic=document.getElementById('ih-contact');
-    const mirror=()=>{it.textContent=t.textContent;il.textContent=s.textContent;
-      ic.textContent=c.textContent.charAt(0)+c.textContent.slice(1).toLowerCase();
+    const measure=()=>{const run=Math.max(1,intro.offsetHeight-h0);const p=Math.min(1,Math.max(0,-intro.getBoundingClientRect().top/(run*.85)));
+      target=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;};
+    const tick=()=>{cur+=(target-cur)*.18;if(Math.abs(target-cur)<.0005)cur=target;paint(cur);loop=cur!==target?requestAnimationFrame(tick):0;};
+    const go=()=>{if(rm.matches)return;measure();if(!loop)loop=requestAnimationFrame(tick);};
+    size();measure();cur=target;paint(cur);
+    addEventListener('scroll',go,{passive:true});
+    addEventListener('resize',()=>{size();go();});
+    const c=document.getElementById('contact-nav-btn'),ic=document.getElementById('ih-contact');
+    const mirror=()=>{ic.textContent=c.textContent.charAt(0)+c.textContent.slice(1).toLowerCase();
       for(const b of ih.querySelectorAll('.ih-lang button'))b.classList.toggle('active',document.getElementById(b.dataset.proxy).classList.contains('active'));};
     mirror();new MutationObserver(mirror).observe(document.querySelector('.site-header'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});
     for(const b of ih.querySelectorAll('[data-proxy]'))b.addEventListener('click',()=>{document.getElementById(b.dataset.proxy).click();if(b.dataset.proxy==='contact-nav-btn')document.querySelector('.frozen-header-wrapper').scrollIntoView()});
   }
 }
-// Touch-only 0/1 effect: faint green digits under the finger, an occasional true/false.
-// Nothing for mouse, hover or scrolling without a finger; skipped with reduced motion.
+// 0/1 effect on a tap or a mouse click: a small cluster of digits where the page was touched or clicked.
+// One clear row with a half-visible row above and below and a half-visible digit at each end.
+// It stays where it appeared and fades out: no trail while dragging or scrolling, nothing on hover; skipped with reduced motion.
 if(document.documentElement.getAttribute('data-theme')===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const cv=document.createElement('canvas');cv.className='touch-fx';cv.setAttribute('aria-hidden','true');
   cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
   document.body.appendChild(cv);const ctx=cv.getContext('2d');
-  let W=0,H=0,cs=14,cols=0,rows=0,heat,dig,flip,words=[],fx=-1,fy=-1,down=false,running=false;
+  let W=0,H=0,cs=14,cols=0,rows=0,heat,dig,flip,lx=-1,ly=-1,down=false,running=false,words=[];
   const fit=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    cs=W<600?14:16;cols=Math.ceil(W/cs);rows=Math.ceil(H/cs);heat=new Float32Array(cols*rows);dig=new Uint8Array(cols*rows).map(()=>Math.random()<.5?48:49);flip=new Float32Array(cols*rows);};
+    cs=W<600?15:16;cols=Math.ceil(W/cs);rows=Math.ceil(H/cs);heat=new Float32Array(cols*rows);dig=new Uint8Array(cols*rows).map(()=>Math.random()<.5?48:49);flip=new Float32Array(cols*rows);};
   fit();addEventListener('resize',fit);
-  const R=()=>W<600?64:80;
-  const warm=(x,y,a)=>{const r=R(),c0=Math.max(0,((x-r)/cs)|0),c1=Math.min(cols-1,((x+r)/cs)|0),r0=Math.max(0,((y-r)/cs)|0),r1=Math.min(rows-1,((y+r)/cs)|0);
-    for(let j=r0;j<=r1;j++)for(let i=c0;i<=c1;i++){const dx=i*cs+cs/2-x,dy=j*cs+cs/2-y,d=Math.sqrt(dx*dx+dy*dy)/r;if(d<1){const n=j*cols+i;heat[n]=Math.min(1,heat[n]+a*(1-d*d));}}};
+  // cluster shape: [dx, dy, weight]
+  const SHAPE=[];for(let i=-2;i<=2;i++)SHAPE.push([i,0,1]);
+  for(let i=-1;i<=1;i++){SHAPE.push([i,-1,.45]);SHAPE.push([i,1,.45]);}
+  SHAPE.push([-3,0,.45],[3,0,.45]);
   const start=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
-  const at=t=>{fx=t.clientX;fy=t.clientY;down=true;start()};
-  addEventListener('touchstart',e=>at(e.touches[0]),{passive:true});
-  addEventListener('touchmove',e=>at(e.touches[0]),{passive:true});
-  addEventListener('touchend',e=>{down=e.touches.length>0},{passive:true});
-  addEventListener('touchcancel',()=>{down=false},{passive:true});
+  let live=false,t0=0;
+  addEventListener('pointerdown',e=>{if(!e.isPrimary||e.pointerType==='mouse'&&e.button!==0)return;lx=e.clientX;ly=e.clientY;t0=performance.now();down=true;start()},{passive:true});
+  const up=()=>{down=false};
+  addEventListener('pointerup',up,{passive:true});addEventListener('pointercancel',up,{passive:true});
   const font=s=>s+'px "DM Mono",ui-monospace,Menlo,monospace';
   function frame(){
-    if(down)warm(fx,fy,.14);
+    // a short tap or click still gets a full fade-in
+    const on=down||performance.now()-t0<320;
+    if(on){const ci=Math.floor(lx/cs),cj=Math.floor(ly/cs);
+      for(const [dx,dy,w] of SHAPE){const i=ci+dx,j=cj+dy;if(i<0||j<0||i>=cols||j>=rows)continue;const n=j*cols+i;heat[n]+=(w-heat[n])*.09;}}
     ctx.clearRect(0,0,W,H);ctx.font=font(cs-2);ctx.textAlign='center';ctx.textBaseline='middle';
-    let live=down;
+    live=on;
     for(let n=0;n<heat.length;n++){const h=heat[n];if(h<.01){heat[n]=0;continue}live=true;
-      heat[n]=h*.94;flip[n]+=h*.12;if(flip[n]>1){flip[n]=0;dig[n]=dig[n]===48?49:48}
-      const e=h*h*(3-2*h),i=n%cols,j=(n/cols)|0;
-      ctx.fillStyle='rgba(0,214,96,'+(Math.min(1,e*1.2)*.5).toFixed(3)+')';ctx.fillText(String.fromCharCode(dig[n]),i*cs+cs/2,j*cs+cs/2+1);
-      if(h>.6&&Math.random()<.0015&&words.length<3)words.push({x:i*cs,y:j*cs+cs/2,l:1,t:Math.random()<.5});}
-    ctx.textAlign='left';ctx.font=font(cs);
-    for(const w of words){w.l-=.012;if(Math.random()<.03)w.t=!w.t;const a=Math.sin(Math.max(0,w.l)*Math.PI)*.5;
+      heat[n]=h*.955;flip[n]+=.02+h*.03;if(flip[n]>1){flip[n]=0;dig[n]=dig[n]===48?49:48}
+      const i=n%cols,j=(n/cols)|0;
+      ctx.fillStyle='rgba(0,214,96,'+(Math.min(1,h)*.6).toFixed(3)+')';ctx.fillText(String.fromCharCode(dig[n]),i*cs+cs/2,j*cs+cs/2+1);
+      if(h>.85&&Math.random()<.0008&&words.length<1)words.push({x:i*cs,y:(j-2)*cs+cs/2,l:1,t:Math.random()<.5});}
+    ctx.textAlign='left';ctx.font=font(cs-2);
+    for(const w of words){w.l-=.008;if(Math.random()<.02)w.t=!w.t;const a=Math.sin(Math.max(0,w.l)*Math.PI)*.35;
       ctx.fillStyle='rgba(0,214,96,'+a.toFixed(3)+')';ctx.fillText(w.t?'true':'false',w.x,w.y)}
     words=words.filter(w=>w.l>0);if(words.length)live=true;
     if(live)requestAnimationFrame(frame);else{running=false;ctx.clearRect(0,0,W,H)}
