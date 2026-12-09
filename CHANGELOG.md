@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Tests run locally by default. GitHub Actions no longer runs tests on push or pull request: the new `Tests (on demand)` workflow (`.github/workflows/tests.yml`) runs them only when started by hand, optionally with a smoke test of the live site. The deploy workflow now only builds and deploys to Cloudflare Pages.
+
 ### Added
 - Landing screen "true ≠ false": a diagonal light/dark split with an orange `≠` placed on the golden ratio (38.2% of the screen height); on scroll the dark half fills the screen and flows into the article. On phones the split is horizontal. It mirrors the current language and is skipped with reduced motion.
 - Touch-only effect: while the page is touched or scrolled with a finger, faint green `0`/`1` digits ripple and rain in the background, with an occasional `true`/`false`. No effect for mouse or hover; off with reduced motion.

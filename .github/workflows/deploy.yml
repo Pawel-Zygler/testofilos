@@ -1,4 +1,4 @@
-name: Test & Deploy to Cloudflare Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
@@ -15,8 +15,9 @@ env:
   PRODUCTION_URL: https://testofilos.pages.dev
 
 jobs:
-  test:
-    name: Playwright Tests & Quality Gates
+  # Tests run locally (npm test). On GitHub they run only on demand: see tests.yml.
+  build:
+    name: Build site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -26,32 +27,9 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate TypeScript
-        run: npm run typecheck
-
-      - name: Install Playwright Chromium
-        run: npx playwright install chromium --with-deps
-
-      # Builds _site/ and serves it with the same headers as Cloudflare Pages.
-      - name: Run Playwright Tests & Quality Gates
-        run: npm test
-
-      - name: Publish Test Results UI to GitHub Summary
-        if: always()
-        run: node scripts/generate-summary.js
-
-      - name: Upload Test Report Artifact
-        uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 14
+      - name: Build _site/
+        run: npm run build
 
       - name: Upload built site
         uses: actions/upload-artifact@v5
@@ -63,8 +41,8 @@ jobs:
 
   deploy:
     name: Deploy to Cloudflare Pages (${{ github.event_name == 'push' && 'production' || 'preview' }})
-    needs: test
-    # Fork PRs have no access to secrets, so they are tested but not deployed.
+    needs: build
+    # Fork PRs have no access to secrets, so they are not deployed.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     concurrency:
@@ -102,7 +80,7 @@ jobs:
           wranglerVersion: '4'
           command: pages deploy _site --project-name=${{ env.CLOUDFLARE_PROJECT }} --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Resolve URL to test
+      - name: Resolve deployed URL
         id: target
         env:
           DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
@@ -122,23 +100,6 @@ jobs:
             echo "Not reachable yet ($i/40), retrying in 15s..."; sleep 15
           done
           echo "::error::$URL did not become reachable within 10 minutes"; exit 1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright Chromium
-        run: npx playwright install chromium --with-deps
-
-      - name: Smoke test the deployed site
-        env:
-          BASE_URL: ${{ steps.target.outputs.url }}
-        run: npm run test:smoke
 
   redirect-github-pages:
     name: Redirect old GitHub Pages address

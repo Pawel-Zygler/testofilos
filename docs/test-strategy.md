@@ -32,10 +32,10 @@ Contract-based testing using `data-testid` standard:
 
 ## Environments
 
-- **Local / CI**: the built `_site/` served by `scripts/serve.mjs`, which applies the same `_headers` as Cloudflare Pages.
-- **Preview**: every pull request is deployed to a Cloudflare Pages preview URL and smoke-tested there (`npm run test:smoke` with `BASE_URL`).
-- **Production**: `https://testofilos.pages.dev/`, smoke-tested after every deploy from `main`.
-- **CI Runner**: Headless Ubuntu runner executing parallel Chromium instances.
+- **Local (default)**: the built `_site/` served by `scripts/serve.mjs`, which applies the same `_headers` as Cloudflare Pages. Tests are run here before every push.
+- **Preview**: every pull request is deployed to a Cloudflare Pages preview URL; smoke-test it locally with `BASE_URL=<preview URL> npm run test:smoke`.
+- **Production**: `https://testofilos.pages.dev/`; smoke-test it locally with `BASE_URL=https://testofilos.pages.dev npm run test:smoke`, or on demand in GitHub Actions.
+- **CI Runner (on demand only)**: headless Ubuntu runner, started by hand via `.github/workflows/tests.yml`.
 
 ## Quality Standards
 
