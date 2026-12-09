@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Landing "true ≠ false": on a phone held sideways (e.g. 844 × 300) the title ran into the logo and menu, the `≠` sat on the title and "false" ran under the text; on wide screens "Testowania" covered "false". The title now wraps into two lines inside the light half and the title, `≠` and background words are sized by both screen width and height, with a slimmer bar on short screens.
+- Touch effect: removed the rain of digits while scrolling and the ripple; digits now appear only under the finger and fade out after it lifts.
+
+### Added
+- `@regression @visual` test `tests/landing.spec.ts`: no overlap between the landing's menu, `≠`, background words, title and subtitle on 7 screen sizes (glyph extents, not element boxes).
+- `@regression` test `tests/touch-effect.spec.ts`: no effect for a mouse, digits only under the finger and gone after it lifts, no rain while scrolling, no effect with reduced motion.
+
 ### Changed
 - Tests run locally by default. GitHub Actions no longer runs tests on push or pull request: the new `Tests (on demand)` workflow (`.github/workflows/tests.yml`) runs them only when started by hand, optionally with a smoke test of the live site. The deploy workflow now only builds and deploys to Cloudflare Pages.
 
