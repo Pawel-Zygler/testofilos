@@ -1,0 +1,82 @@
+name: Tests (on demand)
+
+# Tests run locally (npm test). On GitHub they run only when started by hand:
+# Actions → "Tests (on demand)" → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      smoke_production:
+        description: 'Also smoke test the live site (https://testofilos.pages.dev)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 24
+  PRODUCTION_URL: https://testofilos.pages.dev
+
+jobs:
+  test:
+    name: Playwright Tests & Quality Gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate TypeScript
+        run: npm run typecheck
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      # Builds _site/ and serves it with the same headers as Cloudflare Pages.
+      - name: Run Playwright Tests & Quality Gates
+        run: npm test
+
+      - name: Publish Test Results UI to GitHub Summary
+        if: always()
+        run: node scripts/generate-summary.js
+
+      - name: Upload Test Report Artifact
+        uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  smoke-production:
+    name: Smoke test the live site
+    if: inputs.smoke_production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Smoke test
+        env:
+          BASE_URL: ${{ env.PRODUCTION_URL }}
+        run: npm run test:smoke

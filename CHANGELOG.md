@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Tests run locally by default. GitHub Actions no longer runs tests on push or pull request: the new `Tests (on demand)` workflow (`.github/workflows/tests.yml`) runs them only when started by hand, optionally with a smoke test of the live site. The deploy workflow now only builds and deploys to Cloudflare Pages.
+
 ### Added
 - Back-to-top button (`↑`) that appears after one screen of scrolling, localized in PL / EN / UA.
 - Collapsible table of contents on mobile (`<details>`), closed by default so the article starts on the first screen; always open in the desktop sidebar.

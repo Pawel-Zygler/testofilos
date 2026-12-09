@@ -20,12 +20,11 @@ Master test plan for [Filozofia Testowania](https://testofilos.pages.dev/).
    - CSS styling variables (`--bg: #fafafa`, `--text: #111`).
    - Overflow prevention and header visual snapshot.
 
-## CI/CD Quality Gates
+## Where Tests Run
 
-GitHub Actions workflow (`.github/workflows/playwright.yml`):
-- **Shift-Left**: static type checking (`tsc --noEmit`).
-- **Deployment Blockers**: failure in `@smoke` or `@a11y` blocks deployment to GitHub Pages.
-- **Artifacts**: test reports and failure traces retained for 14 days.
+- **Locally (default)**: run `npm test` (or a tagged subset) before pushing. A failure in `@smoke` or `@a11y` means: do not push.
+- **GitHub Actions (on demand only)**: `.github/workflows/tests.yml` runs type checking and the full suite only when started by hand, optionally also a smoke test of the live site. Test reports and failure traces are retained for 14 days.
+- Deployment (`.github/workflows/deploy.yml`) only builds and deploys; it runs no tests.
 
 ## Developer Workflow
 
@@ -36,8 +35,8 @@ GitHub Actions workflow (`.github/workflows/playwright.yml`):
 
 | Tag | Target | Trigger | Gate Role |
 |---|---|---|---|
-| `@smoke` | Language and core flow | Every push / PR | Deployment Blocker |
-| `@a11y` | WCAG 2.1 AA | Every push / PR | Deployment Blocker |
-| `@regression` | Parity and sections | Every push / PR | Quality Gate |
-| `@links` | External link checking | Nightly / PR | Quality Monitor |
-| `@visual` | Layout and snapshots | UI PRs | Visual Gate |
+| `@smoke` | Language and core flow | Locally before push | Push Blocker |
+| `@a11y` | WCAG 2.1 AA | Locally before push | Push Blocker |
+| `@regression` | Parity and sections | Locally before push | Quality Gate |
+| `@links` | External link checking | Locally / on demand | Quality Monitor |
+| `@visual` | Layout and snapshots | Locally on UI changes | Visual Gate |
