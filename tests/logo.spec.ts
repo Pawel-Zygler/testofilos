@@ -11,53 +11,36 @@ test.describe('@regression @visual Philosophy of Testing - Logo & Browser Tab Ic
     testofilos = new TestofilosPage(page);
   });
 
-  test('should show the logo left of the title and subtitle on the landing page', async () => {
-    await testofilos.goto();
-    const logo = testofilos.siteLogo;
+  // Since the landing redesign the page title sits once, on the landing; the sticky runner bar
+  // shows the logo next to a command line instead of repeating the title.
+  for (const vp of [
+    { name: 'desktop', width: 1280, height: 800, shot: 'logo-landing-desktop.png' },
+    { name: 'phone', width: 390, height: 844, shot: 'logo-landing-mobile.png' },
+  ]) {
+    test(`should show the logo in the runner bar next to the command line (${vp.name})`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await testofilos.goto();
+      const logo = testofilos.siteLogo;
+      await logo.scrollIntoViewIfNeeded();
+      await expect(logo).toBeVisible();
+      await expect(logo).toHaveAttribute('src', 'logo.svg');
+      // Decorative: the H1 on the landing already names the site
+      await expect(logo).toHaveAttribute('alt', '');
+      expect(await logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), 'logo.svg loaded').toBe(true);
 
-    await expect(logo).toBeVisible();
-    await expect(logo).toHaveAttribute('src', 'logo.svg');
-    // Decorative: the H1 next to it already names the site
-    await expect(logo).toHaveAttribute('alt', '');
-    expect(await logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), 'logo.svg loaded').toBe(true);
+      const logoBox = (await logo.boundingBox())!;
+      const cmdBox = (await page.locator('.runner-cmd').boundingBox())!;
+      expect(Math.round(logoBox.width)).toBe(40);
+      expect(Math.round(logoBox.height)).toBe(40);
+      // Left of the command line and on the same row
+      expect(logoBox.x + logoBox.width).toBeLessThan(cmdBox.x);
+      const logoMiddle = logoBox.y + logoBox.height / 2;
+      expect(logoMiddle).toBeGreaterThan(cmdBox.y);
+      expect(logoMiddle).toBeLessThan(cmdBox.y + cmdBox.height);
 
-    const logoBox = (await logo.boundingBox())!;
-    const titleBox = (await testofilos.mainTitle.boundingBox())!;
-    const subtitleBox = (await testofilos.mainSubtitle.boundingBox())!;
-    expect(Math.round(logoBox.width)).toBe(84);
-    expect(Math.round(logoBox.height)).toBe(84);
-
-    // Left of both text lines and spanning them vertically
-    expect(logoBox.x + logoBox.width).toBeLessThan(titleBox.x);
-    expect(logoBox.x + logoBox.width).toBeLessThan(subtitleBox.x);
-    expect(logoBox.y).toBeLessThan(titleBox.y + titleBox.height);
-    expect(logoBox.y + logoBox.height).toBeGreaterThan(subtitleBox.y);
-
-    await expect(logo).toHaveScreenshot('logo-landing-desktop.png', { maxDiffPixelRatio: 0.02 });
-  });
-
-  test('should show a smaller logo next to the title on a phone', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await testofilos.goto();
-    const logo = testofilos.siteLogo;
-    await expect(logo).toBeVisible();
-
-    const logoBox = (await logo.boundingBox())!;
-    const titleBox = (await testofilos.mainTitle.boundingBox())!;
-    const subtitleBox = (await testofilos.mainSubtitle.boundingBox())!;
-    expect(Math.round(logoBox.width)).toBe(56);
-    expect(Math.round(logoBox.height)).toBe(56);
-
-    // Same row as the title; the subtitle starts below the logo at full width
-    const logoMiddle = logoBox.y + logoBox.height / 2;
-    expect(logoMiddle).toBeGreaterThan(titleBox.y);
-    expect(logoMiddle).toBeLessThan(titleBox.y + titleBox.height);
-    expect(titleBox.x).toBeGreaterThan(logoBox.x + logoBox.width);
-    expect(subtitleBox.y).toBeGreaterThanOrEqual(logoBox.y + logoBox.height);
-    expect(Math.round(subtitleBox.x)).toBe(Math.round(logoBox.x));
-
-    await expect(logo).toHaveScreenshot('logo-landing-mobile.png', { maxDiffPixelRatio: 0.02 });
-  });
+      await expect(logo).toHaveScreenshot(vp.shot, { maxDiffPixelRatio: 0.02 });
+    });
+  }
 
   test('should use the ≠ icon from the logo in the browser tab', async ({ page, request }) => {
     await testofilos.goto();

@@ -24,8 +24,8 @@ const ELEMENTS = {
   neq: '.ih-neq path',
   trueWord: '.ih-true',
   falseWord: '.ih-false',
-  title: '#ih-title',
-  lead: '#ih-lead',
+  title: '#main-title',
+  lead: '#main-subtitle',
 };
 
 async function boxes(page: Page): Promise<Record<keyof typeof ELEMENTS, Box>> {
@@ -93,7 +93,7 @@ test.describe('@regression @visual Philosophy of Testing - Landing true ≠ fals
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/', { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
-      await expect(page.locator('#ih-title')).toBeVisible();
+      await expect(page.locator('#main-title')).toBeVisible();
 
       const b = await boxes(page);
       const overlaps = MUST_NOT_OVERLAP
@@ -108,4 +108,26 @@ test.describe('@regression @visual Philosophy of Testing - Landing true ≠ fals
       }
     });
   }
+
+  test('the page title is shown once, on the landing (no repeats in the bar or the tabs)', async ({ page }) => {
+    for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(vp);
+      await page.goto('/', { waitUntil: 'load' });
+      const shown = await page.evaluate(() => {
+        const title = document.getElementById('main-title')!.textContent!.trim().toLowerCase();
+        // Visible elements that show the title as a heading or label (prose that mentions
+        // "filozofia testowania" and the footer copyright do not count)
+        return Array.from(document.querySelectorAll('body *')).filter((el) => {
+          if (el.closest('footer, script, style')) return false;
+          const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').toLowerCase();
+          const text = own.replace(/\s+/g, ' ').trim();
+          if (text !== title && !text.startsWith(title + ' ·')) return false;
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
+        }).map((el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : el.className ? '.' + el.className : ''));
+      });
+      expect(shown, `elements showing the title at ${vp.width}×${vp.height}`).toEqual(['h1#main-title']);
+    }
+  });
 });

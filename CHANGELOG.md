@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Landing: the title "Filozofia testowania" is shown once, as the large heading on the landing. The landing bar has only the logo and menu; the runner bar shows the logo (40 px) and a `$ npx filozofia-testowania --reporter=spec` line instead of repeating the title, and the tab prefix is hidden.
+- Landing scroll is smoother: a fixed pixel height and eased progress, so it no longer jumps when scrolling back up. The landing is 1.6 screens tall, so on a phone the `≠` turns while scrolling.
+- 0/1 effect: no rain or trail at all. A small, faint cluster of digits (one clear row, half-visible neighbours) appears only where a finger taps or the mouse clicks, stays there and fades out. Nothing on hover, wheel or while dragging/scrolling.
+
+### Added
+- Tests: the title appears once on the landing (desktop and phone); a mouse click draws digits only at the click; a finger drag leaves no trail.
+
 ### Fixed
 - Landing "true ≠ false": on a phone held sideways (e.g. 844 × 300) the title ran into the logo and menu, the `≠` sat on the title and "false" ran under the text; on wide screens "Testowania" covered "false". The title now wraps into two lines inside the light half and the title, `≠` and background words are sized by both screen width and height, with a slimmer bar on short screens.
 - Touch effect: removed the rain of digits while scrolling and the ripple; digits now appear only under the finger and fade out after it lifts.

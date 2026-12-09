@@ -18,7 +18,8 @@ test.describe('@smoke @e2e Philosophy of Testing - Language & Core Flow', () => 
       const lineHeight = parseFloat(window.getComputedStyle(el).lineHeight);
       return Math.round(el.clientHeight / lineHeight);
     });
-    expect(subtitleLineCount).toBe(1);
+    // On the landing the subtitle sits under the big title in at most two lines
+    expect(subtitleLineCount).toBeLessThanOrEqual(2);
 
     await expect(testofilos.plBtn).toHaveClass(/active/);
     await expect(testofilos.enBtn).not.toHaveClass(/active/);

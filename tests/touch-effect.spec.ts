@@ -1,8 +1,8 @@
 import { test, expect, Page, CDPSession } from '@playwright/test';
 
-// Touch-only 0/1 effect (canvas.touch-fx, a fixed canvas at the end of body). Wanted: faint green digits only where a finger
-// touches the page, fading out after it lifts. Not wanted (bugs seen on production after PR #7):
-// a "rain" of digits over the whole screen while scrolling, and any effect for a mouse or hover.
+// 0/1 effect (canvas.touch-fx, a fixed canvas at the end of body). Wanted: faint green digits only where a finger
+// taps or the mouse clicks, staying in place and fading out. Not wanted: a "rain" or trail of digits while
+// dragging or scrolling (bugs seen on production after PR #7), and any effect on hover or the mouse wheel.
 
 type Point = { x: number; y: number };
 
@@ -32,47 +32,61 @@ async function touch(cdp: CDPSession, type: 'touchStart' | 'touchMove' | 'touchE
   await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: p.x, y: p.y }] : [] });
 }
 
-test.describe('@regression Philosophy of Testing - Touch-only 0/1 effect', () => {
-  test('a mouse (hover, drag, wheel) never draws the effect', async ({ page }) => {
+test.describe('@regression Philosophy of Testing - Tap and click 0/1 effect', () => {
+  test('mouse hover and wheel never draw the effect', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/', { waitUntil: 'load' });
     for (let i = 0; i < 20; i++) await page.mouse.move(300 + i * 30, 300 + i * 10);
-    await page.mouse.down();
-    for (let i = 0; i < 10; i++) await page.mouse.move(600, 400 - i * 20);
-    await page.mouse.up();
     await page.mouse.wheel(0, 900);
     await page.waitForTimeout(300);
     const p = await painted(page);
-    expect(p.near + p.far, 'pixels drawn for mouse input').toBe(0);
+    expect(p.near + p.far, 'pixels drawn for hover or wheel').toBe(0);
+  });
+
+  test('a mouse click draws digits only where it clicked, then they fade out', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/', { waitUntil: 'load' });
+    await page.evaluate(() => scrollTo(0, 2000));
+    const at = { x: 640, y: 500 };
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.down();
+    // dragging after the click must not drag the digits along
+    for (let i = 1; i <= 10; i++) await page.mouse.move(at.x, at.y - i * 25);
+    await page.mouse.up();
+    await page.waitForTimeout(150);
+    const during = await painted(page, [at], 64 + 16);
+    expect(during.near, 'digits at the click').toBeGreaterThan(200);
+    expect(during.far, 'pixels drawn away from the click').toBe(0);
+    await page.waitForTimeout(4000);
+    const after = await painted(page);
+    expect(after.near + after.far, 'canvas cleared after the click').toBe(0);
   });
 
   test.describe('on a phone', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-    test('digits appear only under the finger and fade out after it lifts', async ({ page }) => {
+    test('digits appear only where the finger touched, stay there and fade out', async ({ page }) => {
       await page.goto('/', { waitUntil: 'load' });
       await page.evaluate(() => scrollTo(0, 2000));
       const cdp = await page.context().newCDPSession(page);
 
-      const path: Point[] = [];
-      await touch(cdp, 'touchStart', { x: 200, y: 600 });
-      path.push({ x: 200, y: 600 });
+      const at = { x: 200, y: 600 };
+      await touch(cdp, 'touchStart', at);
+      // the finger then slides up as in a scroll: no trail must follow it
       for (let i = 1; i <= 12; i++) {
-        const p = { x: 200, y: 600 - i * 15 };
-        path.push(p);
-        await touch(cdp, 'touchMove', p);
+        await touch(cdp, 'touchMove', { x: 200, y: 600 - i * 15 });
         await page.waitForTimeout(16);
       }
       await page.waitForTimeout(120);
 
-      // Lens radius (64 px on a phone) plus one grid cell of margin
-      const during = await painted(page, path, 64 + 16);
+      // Cluster reach (3 cells of 15 px) plus a margin
+      const during = await painted(page, [at], 64 + 16);
       expect(during.exists, 'effect canvas exists').toBe(true);
-      expect(during.near, 'digits under the finger').toBeGreaterThan(200);
-      expect(during.far, 'pixels drawn away from the finger').toBe(0);
+      expect(during.near, 'digits where the finger touched').toBeGreaterThan(200);
+      expect(during.far, 'pixels drawn away from the touch point').toBe(0);
 
       await touch(cdp, 'touchEnd');
-      await page.waitForTimeout(2500);
+      await page.waitForTimeout(4000);
       const after = await painted(page);
       expect(after.near + after.far, 'canvas cleared after the finger lifts').toBe(0);
     });
