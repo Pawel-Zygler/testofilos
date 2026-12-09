@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Landing screen "true ≠ false": a diagonal light/dark split with an orange `≠` placed on the golden ratio (38.2% of the screen height); on scroll the dark half fills the screen and flows into the article. On phones the split is horizontal. It mirrors the current language and is skipped with reduced motion.
+- Touch-only effect: while the page is touched or scrolled with a finger, faint green `0`/`1` digits ripple and rain in the background, with an occasional `true`/`false`. No effect for mouse or hover; off with reduced motion.
+
+### Changed
+- Visual theme "test runner": dark palette (`#0e1113` background), table of contents as a list of passing suites (`✓`), section labels as `describe('…')`, paragraphs in `it` blocks, findings (Ustalenia) as `PASS` assertions; tighter line height (1.6) and spacing. The `#experiment-one` themes are unchanged.
+- Visual regression baselines (Linux) for the header and logo, and the palette test, updated to the new theme.
+
 - Back-to-top button (`↑`) that appears after one screen of scrolling, localized in PL / EN / UA.
 - Collapsible table of contents on mobile (`<details>`), closed by default so the article starts on the first screen; always open in the desktop sidebar.
 - Cloudflare Pages hosting at `https://testofilos.pages.dev/` with a preview deployment for every pull request; production and previews are smoke-tested after each deploy.
